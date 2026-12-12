@@ -3,192 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QA TestPro - end-to-end QA, from requirement to bug report</title>
-<meta name="description" content="QA TestPro builds a cited knowledge base of your product, writes end-to-end test cases with Claude, manages reviews, cycles and traceability, and runs QA with Claude Code on your test environment.">
-<meta property="og:title" content="QA TestPro - end-to-end QA, from requirement to bug report">
-<meta property="og:description" content="Knowledge repository, AI test cases with citations, review queue, test management, MCP server and one-click QA with Claude.">
+<title>QA TestPro: the QA workbench that knows your product</title>
+<meta name="description" content="QA TestPro learns your product from code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages review and test cycles, maps test coverage and automates with Playwright. Runs on your machine with your choice of Claude model.">
+<meta property="og:title" content="QA TestPro: the QA workbench that knows your product">
+<meta property="og:description" content="Knowledge repository, cited test cases, review that learns, test management, coverage map, Playwright automation, API QA and QA with Claude Code.">
 <meta property="og:url" content="https://kunalrichards.github.io/qa-testpro/">
 <meta property="og:type" content="website">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c8cff'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b0f1a;--bg2:#111729;--card:#151c31;--line:#26304d;--txt:#e8ebf4;--mut:#9ba5bf;--acc:#6c8cff;--acc2:#a78bfa;--ok:#3ccf8e;--bad:#ff6b6b;--warn:#f5b84b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-a{color:var(--acc)}
-.con{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .con{display:flex;align-items:center;gap:18px;height:60px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--txt);text-decoration:none}
-.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;font-size:15px}
-header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mut);text-decoration:none}header nav a:hover{color:var(--txt)}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
-.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}.btn.s{border:1px solid var(--line);color:var(--txt)}
-.hero{padding:84px 0 60px;text-align:center;background:radial-gradient(800px 380px at 50% -40px,rgba(108,140,255,.22),transparent)}
-.kicker{display:inline-block;font-size:13px;color:var(--acc2);border:1px solid rgba(167,139,250,.35);border-radius:20px;padding:4px 12px;margin-bottom:18px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 auto 18px;max-width:860px;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:var(--mut);max-width:760px;margin:0 auto 30px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section{padding:64px 0}section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}.sub{color:var(--mut);max-width:760px;margin:0 0 34px}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
-.ico{font-size:22px;margin-bottom:8px}
-.pain li{margin:8px 0;color:var(--mut)}.pain b{color:var(--txt)}
-.flow{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:13px}
-.step h3{margin:6px 0 6px;font-size:15px}.step p{margin:0;color:var(--mut);font-size:14px}
-.mock{background:#0c1019;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;text-align:left;max-width:980px;margin:44px auto 0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.mock .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}.mock .bar i{width:10px;height:10px;border-radius:50%;background:#3a4363}
-.mock .bar span{margin-left:10px;color:var(--mut);font-size:12px}
-.mock table{width:100%;border-collapse:collapse}.mock td,.mock th{padding:9px 12px;border-bottom:1px solid #1d2540;text-align:left;vertical-align:top}.mock th{color:var(--mut);font-weight:500}
-.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:#2b2440;color:#c9b8ff;margin:2px 3px 0 0}
-.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:#22304f;color:#b9c8ff}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-pre{background:#0c1019;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 Consolas,Menlo,monospace;color:#cfd7f2;margin:0}
-.check li{list-style:none;margin:9px 0;padding-left:26px;position:relative;color:var(--mut)}.check li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
-.check li b{color:var(--txt)}ul.check{padding:0;margin:0}
-table.cmp{width:100%;border-collapse:collapse;font-size:15px}table.cmp td,table.cmp th{padding:12px;border-bottom:1px solid var(--line);text-align:left}table.cmp th{color:var(--mut);font-weight:600}
-table.cmp td:nth-child(2){color:var(--mut)}
-.offer{text-align:center;background:radial-gradient(700px 300px at 50% 0,rgba(167,139,250,.18),transparent)}
-footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .con{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:820px){.two{grid-template-columns:1fr}header nav{display:none}.mock{font-size:12px}.hide-m{display:none}}
+:root{
+  --ink:#111111;--ink2:#3d3d3d;--mut:#6b6b6b;--line:#e4e2dd;--line2:#d6d3cc;--bg:#fbfaf7;--card:#ffffff;--tint:#f3f1ec;
+  --acc:#1f4fd8;--ok:#1d7a4e;--bad:#b4342d;--warn:#9a6a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+  --w:1160px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-weight:650;letter-spacing:-.01em;text-decoration:none;font-size:17px;display:flex;align-items:center;gap:9px}
+.brand i{width:18px;height:18px;background:var(--ink);display:inline-block;border-radius:3px;position:relative}
+.brand i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.links{display:flex;gap:24px;margin-left:12px}
+.links a{text-decoration:none;color:var(--ink2);font-size:14.5px}.links a:hover{color:var(--ink)}
+.nav .btn{margin-left:auto}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:550;padding:11px 18px;border-radius:6px;border:1px solid var(--ink)}
+.btn:hover{background:#000}
+.tlink{font-size:14.5px;font-weight:550;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}.tlink:hover{border-color:var(--ink)}
+/* hero */
+.hero{padding:96px 0 56px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.2vw,76px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 26px;max-width:15ch}
+.hero h1 em{font-style:italic}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink2);max-width:640px;margin:0 0 34px}
+.cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600}
+/* product frame */
+.frame{margin:8px 0 0;border:1px solid var(--line2);border-radius:10px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.02),0 24px 60px -30px rgba(0,0,0,.18);overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--tint)}
+.bar span{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.bar .tabs{display:flex;gap:18px;margin-left:8px;overflow:auto;white-space:nowrap}
+.bar .tabs span.on{color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.fbody{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpi{padding:20px 22px;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1}
+.kpi small{color:var(--mut);font-size:13px}
+.meter{height:3px;background:var(--line);margin-top:12px}.meter i{display:block;height:3px;background:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl code{font-family:var(--mono);font-size:12.5px}
+.st{font-family:var(--mono);font-size:11.5px}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}
+.cap{font-size:12.5px;color:var(--mut);margin:12px 2px 0}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:48px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 16px;max-width:22ch}
+.sh h2 em{font-style:italic}
+.sh p{color:var(--ink2);font-size:17.5px;max-width:680px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:26px}
+.box h3{font-size:15px;margin:10px 0 12px;font-weight:600}
+.box p{margin:0;color:var(--ink2);font-size:15px}
+.quote{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--ink2)}
+.quote.good{color:var(--ink)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.step{padding:28px 26px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.step h3{font-size:17px;margin:14px 0 8px;font-weight:600}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+/* capability list */
+.caps{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.cap-i{display:grid;grid-template-columns:52px 1fr;padding:24px 0;border-bottom:1px solid var(--line)}
+.cap-i h3{margin:0 0 6px;font-size:17px;font-weight:600}
+.cap-i p{margin:0;color:var(--ink2);font-size:15px}
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.split ul{list-style:none;padding:0;margin:24px 0 0}
+.split li{padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink2)}
+.split li b{color:var(--ink);font-weight:600}
+pre.code{margin:0;padding:22px;font:12.5px/1.7 var(--mono);color:#e9e7e1;background:#151514;overflow:auto;white-space:pre}
+pre.code .c{color:#8d8a82}pre.code .k{color:#d7b46a}pre.code .s{color:#9cc29a}
+.runlog{padding:16px 22px;font:12.5px/1.8 var(--mono);border-top:1px solid #2a2a28;background:#1b1b19;color:#cfccc4}
+.runlog .p{color:#7fc49b}.runlog .f{color:#e07a72}.runlog .k2{color:#8d8a82}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line2)}
+.cmp th,.cmp td{padding:15px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.cmp td:first-child{color:var(--ink2)}
+.cmp td.y{font-weight:600}
+.cmp th.us,.cmp td.us{background:#f6f5f0}
+/* security */
+.sec{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sec div{border-top:1px solid var(--ink);padding-top:16px}
+.sec h3{font-size:16px;margin:0 0 8px;font-weight:600}.sec p{margin:0;color:var(--ink2);font-size:15px}
+/* pilot */
+.pilot{background:var(--ink);color:#f2f0ea;border-top:0}
+.pilot .sh h2{color:#fff}.pilot .sh p{color:#c9c6be}.pilot .mono{color:#9a978f}
+.pilot ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pilot li{border-top:1px solid #3a3a37;padding-top:16px;color:#c9c6be;font-size:15px}
+.pilot li b{display:block;color:#fff;font-weight:600;margin-bottom:6px;font-size:16px}
+.pilot .btn{background:#fff;color:var(--ink);border-color:#fff;margin-top:44px}
+.pilot .tlink{color:#fff;border-color:#55534e;margin-left:24px}
+footer{padding:44px 0 56px;font-size:14px;color:var(--mut)}
+footer .row{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
+footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
+/* responsive */
+@media (min-width:1600px){:root{--w:1280px}body{font-size:17px}}
+@media (max-width:980px){
+  .links{display:none}
+  .sh{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
+  .steps{grid-template-columns:1fr 1fr}.caps{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:36px}
+  .fbody{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sec,.pilot ol{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}.hero{padding:60px 0 40px}section{padding:68px 0}
+  .grid2,.steps{grid-template-columns:1fr}
+  .nav .btn{padding:9px 14px;font-size:13.5px}
+  .tbl .hide-s{display:none}.tbl th,.tbl td{padding:10px 14px}
+  .cmp{font-size:13.5px}.cmp th,.cmp td{padding:11px 10px}
+  .kpi{padding:16px}.kpi b{font-size:30px}
+  .pilot .tlink{margin-left:0;display:inline-block;margin-top:18px}
+  .facts{gap:12px 22px}
+}
 </style>
 </head>
 <body>
-<header><div class="con"><a class="logo" href="#"><i>✓</i>QA TestPro</a>
-<nav><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#claude">QA with Claude</a><a href="#security">Security</a><a href="#pilot">Pilot</a></nav>
-<a class="btn p hide-m" style="padding:8px 14px;font-size:14px" href="#pilot">Book a demo</a></div></header>
 
-<div class="hero"><div class="con">
- <span class="kicker">AI-assisted QA workbench · powered by Claude</span>
- <h1>End-to-end QA, <em>from requirement to bug report</em></h1>
- <p class="lead">QA TestPro learns your product from its code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages reviews and test cycles, and can test a Jira ticket on your test environment with Claude Code in one click.</p>
- <div class="cta"><a class="btn p" href="#pilot">Start a free one-sprint pilot</a><a class="btn s" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a demo</a></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><i></i>QA TestPro</a>
+  <nav class="links"><a href="#how">How it works</a><a href="#product">Product</a><a href="#coverage">Coverage</a><a href="#automation">Automation</a><a href="#security">Security</a></nav>
+  <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a demo</a>
+</div></header>
 
- <div class="mock" aria-label="Example review queue">
-  <div class="bar"><i></i><i></i><i></i><span>QA TestPro · Test management · Review queue (4)</span></div>
-  <table>
-   <tr><th>ID</th><th>Test case</th><th class="hide-m">Requirement</th><th>Type</th><th>Sources</th></tr>
-   <tr><td>TC-41</td><td>Order with 11 items is rejected with "Maximum 10 items per order"<div style="color:var(--mut)">4 steps · quantity 10 / 11 boundary</div></td><td class="hide-m">SHOP-212</td><td><span class="tag">Boundary</span></td><td><span class="pill">db:orders</span><span class="pill">rules:limits</span></td></tr>
-   <tr><td>TC-42</td><td>Delivered order cannot be cancelled by a customer</td><td class="hide-m">SHOP-212</td><td><span class="tag">Negative</span></td><td><span class="pill">openapi:orders</span><span class="pill">SHOP-188</span></td></tr>
-   <tr><td>TC-43</td><td>Admin refund updates order status and sends the e-mail</td><td class="hide-m">SHOP-212</td><td><span class="tag">E2E</span></td><td><span class="pill">kb:Refund flow</span><span class="pill">file:src/refunds.ts</span></td></tr>
-   <tr><td>TC-44</td><td>Regression: coupon applied twice on retry (past defect)</td><td class="hide-m">SHOP-212</td><td><span class="tag">Regression</span></td><td><span class="pill">defects:shop</span></td></tr>
+<main id="top">
+<div class="wrap hero">
+  <div class="mono">QA workbench · runs on your machine · built on Claude</div>
+  <h1>Test cases written by something that <em>has read your product.</em></h1>
+  <p class="lede">QA TestPro learns your application from its code, API specs, database schema, documents and defect history. Then it writes cited end-to-end test cases, routes them through human review, manages your cycles, shows what is still untested and automates the rest with Playwright.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a 30-minute demo</a>
+    <a class="tlink" href="#how">See how it works &rarr;</a>
+  </div>
+  <div class="facts"><span><b>Your machine</b>: code and data stay local</span><span><b>Your model</b>: Claude Opus, Sonnet or Haiku</span><span><b>Your tools</b>: Jira, Zephyr Scale, TestRail, Playwright</span></div>
+
+  <div class="frame" style="margin-top:56px" role="img" aria-label="QA TestPro coverage screen">
+    <div class="bar"><span>QA TestPro</span><div class="tabs"><span>Test cases</span><span>Test management</span><span class="on">Coverage</span><span>Automation</span><span>API QA</span><span>Knowledge</span></div></div>
+    <div class="fbody">
+      <div class="kpi"><small>Features covered</small><b>72%</b><div class="meter"><i style="width:72%"></i></div></div>
+      <div class="kpi"><small>API endpoints covered</small><b>64%</b><div class="meter"><i style="width:64%"></i></div></div>
+      <div class="kpi"><small>Screens covered</small><b>81%</b><div class="meter"><i style="width:81%"></i></div></div>
+      <div class="kpi"><small>Executed this sprint</small><b>58%</b><div class="meter"><i style="width:58%"></i></div></div>
+    </div>
+    <table class="tbl">
+      <tr><th>Item</th><th>Test cases</th><th class="hide-s">Found in</th><th>Status</th></tr>
+      <tr><td>Refund to original card <span class="mono" style="font-size:10.5px">High risk</span></td><td>TC-112, TC-118</td><td class="hide-s"><code>defects:payments</code></td><td><span class="st ok">Executed · Pass</span></td></tr>
+      <tr><td><code>POST /orders/{id}/cancel</code></td><td>TC-87</td><td class="hide-s"><code>openapi:orders-api</code></td><td><span class="st bad">Executed · Fail</span></td></tr>
+      <tr><td><code>PATCH /users/{id}/role</code></td><td>none</td><td class="hide-s"><code>src/routes/users.ts</code></td><td><span class="st warn">Gap</span></td></tr>
+      <tr><td>Screen <code>/settings/billing</code></td><td>TC-140</td><td class="hide-s"><code>app/settings/billing/page.tsx</code></td><td><span class="st">Designed</span></td></tr>
+    </table>
+  </div>
+  <p class="cap">Screens on this page show an illustrative project. Every number on the coverage screen is computed from your code, your specs and your test results.</p>
+</div>
+
+<section id="problem"><div class="wrap">
+  <div class="sh"><div class="mono">01 · The problem</div><div>
+    <h2>Generic AI writes generic test cases.</h2>
+    <p>A chatbot has never seen your refund rules, your role matrix or last quarter's production defects. So it produces cases that would fit any product, and your team rewrites them. QA TestPro starts from the opposite end: it reads the product first and cites what it read.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="box"><div class="mono">Generic assistant</div><h3>"Verify refund works correctly"</h3><p class="quote">Enter valid details. Click submit. Verify a success message appears.</p></div>
+    <div class="box"><div class="mono">QA TestPro, grounded in your project</div><h3>TC-118 · Partial refund on a split-tender order</h3><p class="quote good">Refund 40.00 of a 100.00 order paid 60.00 card + 40.00 wallet. Expect the card to be refunded first, wallet untouched, ledger entry type <span style="font-family:var(--mono);font-size:15px">REFUND_PARTIAL</span>.</p><p class="mono" style="margin-top:14px">Sources · PAY-231 · openapi:payments · defects:PAY-198 · src/refunds/split.ts</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sh"><div class="mono">02 · How it works</div><div>
+    <h2>One workflow, from <em>requirement</em> to release report.</h2>
+    <p>Each step feeds the next. Nothing is a separate tool you have to stitch together.</p>
+  </div></div>
+  <div class="steps">
+    <div class="step"><div class="mono">Step 01</div><h3>Learn the product</h3><p>Connect a GitHub repo or folder, OpenAPI and Postman collections, the SQL schema, PRDs, business rules, QA conventions, Jira defect history and your existing cases.</p></div>
+    <div class="step"><div class="mono">Step 02</div><h3>Write cited test cases</h3><p>From a Jira ticket or a pasted requirement: happy path, negative, boundary, roles, state changes, API and regression of past defects, each with its sources.</p></div>
+    <div class="step"><div class="mono">Step 03</div><h3>Review, and it learns</h3><p>Cases land in a review queue. Approve, edit or reject with a reason. Your edits and rejections shape the next generation for that project.</p></div>
+    <div class="step"><div class="mono">Step 04</div><h3>Manage and execute</h3><p>Versioned repository, test cycles, Pass / Fail / Blocked with defects, requirement traceability, dashboards and an audit log of every change.</p></div>
+    <div class="step"><div class="mono">Step 05</div><h3>Automate</h3><p>Reviewed cases become Playwright specs. Runs on your test environment write their results straight back into a test cycle.</p></div>
+    <div class="step"><div class="mono">Step 06</div><h3>Measure coverage</h3><p>See which features, API endpoints and screens have tests and which were executed, and generate cases for the gaps, highest risk first.</p></div>
+  </div>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <div class="sh"><div class="mono">03 · Product</div><div>
+    <h2>Everything a QA team runs on, in one workbench.</h2>
+    <p>Built for manual and AI-assisted QA teams who want leverage without giving up review and control.</p>
+  </div></div>
+  <div class="caps">
+    <div class="cap-i"><span class="mono">01</span><div><h3>Knowledge repository</h3><p>One searchable, cited knowledge base per product: code, API specs, Postman, database schema, docs, rules, conventions, defects and existing cases.</p></div></div>
+    <div class="cap-i"><span class="mono">02</span><div><h3>Cited end-to-end test cases</h3><p>Every case lists the tickets, files and knowledge ids that justify it, with a second QA-lead review pass before it reaches you.</p></div></div>
+    <div class="cap-i"><span class="mono">03</span><div><h3>Review queue that learns</h3><p>Human approval for every AI case. Edits and rejection reasons become team guidance for future generations.</p></div></div>
+    <div class="cap-i"><span class="mono">04</span><div><h3>Test management</h3><p>Repository with history, cycles, execution, defects, traceability per requirement, cycle reports and a full audit trail of people and AI.</p></div></div>
+    <div class="cap-i"><span class="mono">05</span><div><h3>Coverage map</h3><p>Endpoints from Express, Flask, FastAPI, NestJS, Spring, Django and Next.js code and API specs; screens from app routes; features from the knowledge.</p></div></div>
+    <div class="cap-i"><span class="mono">06</span><div><h3>Playwright automation</h3><p>TypeScript specs generated from reviewed cases, run on your environment, results recorded as a cycle. CI reports can be imported too.</p></div></div>
+    <div class="cap-i"><span class="mono">07</span><div><h3>API QA</h3><p>API tests planned from the knowledge or an OpenAPI spec, executed against your test environment (read-only by default) and judged with bug reports.</p></div></div>
+    <div class="cap-i"><span class="mono">08</span><div><h3>QA with Claude Code</h3><p>One button opens Claude Code with a QA mission for a Jira ticket: it designs cases, creates a cycle, tests the build in a browser and writes the report.</p></div></div>
+    <div class="cap-i"><span class="mono">09</span><div><h3>MCP server</h3><p>Knowledge, test cases, cycles, coverage and results as tools for Claude Code, Claude Desktop, Cursor and any MCP client.</p></div></div>
+    <div class="cap-i"><span class="mono">10</span><div><h3>Jira and exports</h3><p>Reads Jira tickets and defect history; exports to Zephyr Scale, TestRail, Excel CSV, Markdown and HTML reports.</p></div></div>
+  </div>
+</div></section>
+
+<section id="coverage"><div class="wrap split">
+  <div>
+    <div class="mono">04 · Coverage</div>
+    <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin:16px 0">Know what your QA team has <em>not</em> tested.</h2>
+    <p style="color:var(--ink2);font-size:17.5px;margin:0">Give QA TestPro the repository and it lists what the product actually has, then matches it against your test cases and results.</p>
+    <ul>
+      <li><b>Designed coverage</b>: features, endpoints and screens that have at least one case.</li>
+      <li><b>Executed coverage</b>: the ones that were run in a cycle, by API QA or by automation.</li>
+      <li><b>Gaps to cases</b>: one action writes cases for untested areas, highest business risk first, into the review queue.</li>
+    </ul>
+  </div>
+  <div class="frame">
+    <div class="bar"><span>Coverage · gaps</span></div>
+    <table class="tbl">
+      <tr><th>Untested item</th><th>Risk</th><th class="hide-s">Found in</th></tr>
+      <tr><td>Change user role</td><td>High</td><td class="hide-s"><code>src/routes/users.ts</code></td></tr>
+      <tr><td><code>DELETE /invoices/{id}</code></td><td>High</td><td class="hide-s"><code>openapi:billing</code></td></tr>
+      <tr><td>Export statement as PDF</td><td>Medium</td><td class="hide-s"><code>kb:reports</code></td></tr>
+      <tr><td>Screen <code>/admin/audit</code></td><td>Medium</td><td class="hide-s"><code>app/admin/audit/page.tsx</code></td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="automation"><div class="wrap split">
+  <div class="frame" style="border-color:#2a2a28">
+<pre class="code"><span class="c">// tests/TC-118.spec.ts · generated from a reviewed case</span>
+<span class="k">import</span> { test, expect } <span class="k">from</span> <span class="s">'@playwright/test'</span>;
+
+test(<span class="s">'TC-118: Partial refund on a split-tender order'</span>, <span class="k">async</span> ({ page }) =&gt; {
+  <span class="k">await</span> page.goto(<span class="s">'/orders/ORD-1042'</span>);
+  <span class="k">await</span> page.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Refund'</span> }).click();
+  <span class="k">await</span> page.getByLabel(<span class="s">'Amount'</span>).fill(<span class="s">'40.00'</span>);
+  <span class="k">await</span> page.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Confirm refund'</span> }).click();
+  <span class="k">await</span> expect(page.getByTestId(<span class="s">'refund-card'</span>)).toHaveText(<span class="s">'40.00'</span>);
+});</pre>
+    <div class="runlog"><span class="k2">Run on https://staging.example.com</span><br><span class="p">passed</span>  TC-112  Refund to original card<br><span class="f">failed</span>  TC-87   Cancel order after dispatch<br><span class="p">passed</span>  TC-118  Partial refund on a split-tender order<br><span class="k2">Recorded as cycle CY-14 · 2 passed · 1 failed</span></div>
+  </div>
+  <div>
+    <div class="mono">05 · Automation</div>
+    <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin:16px 0">From reviewed case to <em>Playwright</em> run.</h2>
+    <p style="color:var(--ink2);font-size:17.5px;margin:0">Automation starts from cases a person has approved, not from a blank prompt, so the scripts test what your team agreed matters.</p>
+    <ul>
+      <li><b>Readable specs</b>: TypeScript with user-facing locators taken from your code and knowledge.</li>
+      <li><b>Results where QA works</b>: every run becomes a test cycle with Pass, Fail or Skipped and the error.</li>
+      <li><b>Fits your CI</b>: import Playwright JSON reports from any pipeline.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <div class="sh"><div class="mono">06 · Comparison</div><div>
+    <h2>Why teams choose a workbench over a chatbot.</h2>
+  </div></div>
+  <div style="overflow-x:auto">
+  <table class="cmp">
+    <tr><th></th><th>Generic AI chat</th><th>Classic test manager</th><th class="us">QA TestPro</th></tr>
+    <tr><td>Knows your code, APIs, schema and defects</td><td>No</td><td>No</td><td class="us y">Yes, with citations</td></tr>
+    <tr><td>Writes end-to-end test cases</td><td>Generic</td><td>Manual</td><td class="us y">Grounded, reviewed</td></tr>
+    <tr><td>Learns from your reviewers</td><td>No</td><td>No</td><td class="us y">Yes</td></tr>
+    <tr><td>Cycles, traceability, audit trail</td><td>No</td><td>Yes</td><td class="us y">Yes</td></tr>
+    <tr><td>Coverage against the real codebase</td><td>No</td><td>No</td><td class="us y">Yes</td></tr>
+    <tr><td>Playwright automation with results in cycles</td><td>No</td><td>Plugin</td><td class="us y">Built in</td></tr>
+    <tr><td>Tests a ticket on your environment</td><td>No</td><td>No</td><td class="us y">QA with Claude Code</td></tr>
+    <tr><td>Where your data lives</td><td>Vendor cloud</td><td>Vendor cloud</td><td class="us y">Your machine</td></tr>
   </table>
- </div>
- <p style="color:var(--mut);font-size:13px;margin-top:10px">Illustration with sample data.</p>
-</div></div>
-
-<section id="problem"><div class="con">
- <h2>The QA problem it solves</h2>
- <p class="sub">Most QA time is not spent testing. It is spent finding out how the product works and writing the same kinds of cases again.</p>
- <div class="grid g2">
-  <div class="card"><ul class="pain" style="margin:0;padding-left:18px">
-   <li><b>Knowledge is scattered</b>: code, Swagger, Postman, DB schema, Confluence, old bugs and people's heads.</li>
-   <li><b>Test cases are slow to write</b> and miss boundaries, roles, negative paths and regressions of past defects.</li>
-   <li><b>AI tools guess</b>: generic cases with no link to your real rules, fields and limits.</li></ul></div>
-  <div class="card"><ul class="pain" style="margin:0;padding-left:18px">
-   <li><b>No trust in AI output</b>: nobody knows where a generated case came from or who checked it.</li>
-   <li><b>Execution is disconnected</b>: cases in one tool, runs in a spreadsheet, bugs somewhere else.</li>
-   <li><b>No traceability</b> from requirement to case to result to defect when a release decision is due.</li></ul></div>
- </div>
+  </div>
 </div></section>
 
-<section id="how" class="alt"><div class="con">
- <h2>How it works, end to end</h2>
- <p class="sub">One workflow from "what does the product do" to "is this ticket ready to ship".</p>
- <div class="flow">
-  <div class="step"><h3>Learn the product</h3><p>GitHub or a local folder, OpenAPI, Postman, SQL schema, docs, business rules, QA conventions, Jira defect history and existing test cases.</p></div>
-  <div class="step"><h3>Write cited cases</h3><p>From Jira tickets or a pasted requirement. Every case lists its sources, then a QA review pass improves the set.</p></div>
-  <div class="step"><h3>Human review</h3><p>Approve, edit or reject with a reason. QA TestPro learns your team's corrections for the next run.</p></div>
-  <div class="step"><h3>Plan cycles</h3><p>Repository with versions, test cycles per environment, priorities and automation candidates.</p></div>
-  <div class="step"><h3>Execute</h3><p>Manual execution with results and defects, API QA runs, or QA with Claude on your test environment.</p></div>
-  <div class="step"><h3>Report and trace</h3><p>Requirement traceability, pass rates, defects, HTML reports and exports to Zephyr Scale, TestRail and CSV.</p></div>
- </div>
+<section id="security"><div class="wrap">
+  <div class="sh"><div class="mono">07 · Security</div><div>
+    <h2>Runs on your machine. <em>Your keys, your model.</em></h2>
+    <p>QA TestPro serves only to your own computer. Code, tickets and specs go only to the Claude API with your key, and to your own GitHub and Jira.</p>
+  </div></div>
+  <div class="sec">
+    <div><h3>Local by design</h3><p>Local web server bound to 127.0.0.1, with Host checks and a required request header to block other websites.</p></div>
+    <div><h3>Secrets stay out</h3><p>Postman header values are never stored, secret files are skipped when reading a repo, and keys live in one local settings file.</p></div>
+    <div><h3>Humans approve, everything is logged</h3><p>AI cases wait for review, API writes are off by default, and every change by a person or by AI is in the audit log.</p></div>
+  </div>
 </div></section>
 
-<section id="features"><div class="con">
- <h2>Everything a QA team needs in one place</h2>
- <p class="sub">Built by a QA engineer for QA teams: manual testers stay in control, AI does the heavy lifting.</p>
- <div class="grid g3">
-  <div class="card"><div class="ico">🧠</div><h3>Knowledge repository</h3><p>Claude reads the code and writes modules, flows, business rules, APIs, data model and risky areas with file citations. Add API specs, Postman, DB schema, docs, rules and past defects. Everything is searchable.</p></div>
-  <div class="card"><div class="ico">📎</div><h3>Cases with citations</h3><p>Each generated case says where it came from: a Jira key, a file, an endpoint, a table, a business rule or a past defect. Reviewers can check it in seconds.</p></div>
-  <div class="card"><div class="ico">✅</div><h3>Review queue that learns</h3><p>AI cases wait for approval. Edits and rejection reasons become team feedback that later generations follow.</p></div>
-  <div class="card"><div class="ico">🗂️</div><h3>Test management</h3><p>Repository with versions and history, statuses, cycles, execution with Pass / Fail / Blocked, defects, dashboards and an audit log of every change by people and AI.</p></div>
-  <div class="card"><div class="ico">🔌</div><h3>API QA with Claude</h3><p>Claude plans API tests from the knowledge or an OpenAPI spec, the tool runs them on your test environment (read-only by default) and Claude writes the bug reports.</p></div>
-  <div class="card"><div class="ico">🧩</div><h3>MCP server</h3><p>Use the knowledge, cases and cycles from Claude Code, Claude Desktop, Cursor or any MCP client: search_knowledge, create_test_cases, create_cycle, record_result and more.</p></div>
-  <div class="card"><div class="ico">🔗</div><h3>Jira and exports</h3><p>Read tickets and defect history from Jira Cloud. Export to Zephyr Scale CSV, TestRail CSV, Excel CSV, Markdown and HTML reports.</p></div>
-  <div class="card"><div class="ico">🖥️</div><h3>Runs on your machine</h3><p>A small Python app, no database or Docker to set up. Your data stays in a local folder.</p></div>
-  <div class="card"><div class="ico">⚙️</div><h3>Your choice of model</h3><p>Claude Opus, Sonnet or Haiku with adjustable effort, prompt caching and structured outputs for reliable results.</p></div>
- </div>
+<section class="pilot" id="pilot"><div class="wrap">
+  <div class="sh"><div class="mono">08 · Pilot</div><div>
+    <h2>Try it on one sprint, free.</h2>
+    <p>We set QA TestPro up on one of your products and run it alongside your team for a sprint. You keep the test cases either way.</p>
+  </div></div>
+  <ol>
+    <li><b>Day 1 · Connect</b>Repository, API specs, schema and Jira project, on a machine you choose.</li>
+    <li><b>Week 1 · Generate and review</b>Cited cases for the sprint's tickets, reviewed by your testers, plus a coverage baseline.</li>
+    <li><b>Week 2 · Execute and measure</b>Cycles, Playwright runs and a closing report: coverage before and after, time saved, defects found.</li>
+  </ol>
+  <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20pilot">Request a pilot</a><a class="tlink" href="QA_TestPro.pdf">Download the one-page brief</a>
 </div></section>
+</main>
 
-<section id="claude" class="alt"><div class="con two">
- <div>
-  <h2>QA with Claude: one click per ticket</h2>
-  <p class="sub" style="margin-bottom:18px">Pick a project, enter a Jira key or paste a requirement, give the test environment URL and press the button. Claude Code opens with a QA mission:</p>
-  <ul class="check">
-   <li><b>Understands</b> the ticket using the project knowledge over MCP.</li>
-   <li><b>Designs</b> end-to-end cases with citations and sends them to your review queue.</li>
-   <li><b>Creates a test cycle</b> and runs it on the test environment: browser via Playwright MCP, APIs over HTTP.</li>
-   <li><b>Records every result</b> in QA TestPro with the actual behaviour and defects.</li>
-   <li><b>Writes a bug report</b> with steps, expected vs actual, severity and evidence.</li>
-  </ul>
-  <p style="color:var(--mut);font-size:14px;margin-top:14px">Guard rails: test environments only, a result is marked Pass only after Claude performed the steps and saw the outcome, no captcha bypassing, and every action appears in the audit log.</p>
- </div>
- <pre># Connect QA TestPro to Claude Code
-claude mcp add qa-testpro -- python mcp_server.py
-
-# Tools available to the agent
-search_knowledge   get_knowledge   get_requirement
-list_test_cases    get_test_case
-create_test_cases  update_test_case
-create_cycle       record_result   get_cycle
-
-# Example result recorded by Claude
-CY-3  TC-41  <span class="bad">Fail</span>  "Order with 11 items was accepted
-             (HTTP 201)"  defect: Quantity limit not enforced
-CY-3  TC-42  <span class="ok">Pass</span>  "Cancel button hidden; API 409"</pre>
-</div></section>
-
-<section><div class="con">
- <h2>Why teams choose QA TestPro</h2>
- <p class="sub">The difference is grounding, control and the whole loop in one tool.</p>
- <table class="cmp">
-  <tr><th></th><th>Typical AI test case generator</th><th>QA TestPro</th></tr>
-  <tr><td>Product knowledge</td><td>Ticket text only</td><td>Code, APIs, DB schema, docs, rules and past defects</td></tr>
-  <tr><td>Trust</td><td>No sources</td><td>Citations on every case, human review queue</td></tr>
-  <tr><td>Learning</td><td>Same mistakes every time</td><td>Learns from your team's edits and rejections</td></tr>
-  <tr><td>Execution</td><td>Separate tool</td><td>Cycles, results, defects, traceability, API QA and QA with Claude</td></tr>
-  <tr><td>Agents</td><td>Closed</td><td>Open MCP server for Claude Code, Cursor and others</td></tr>
-  <tr><td>Setup</td><td>Cloud account and migration</td><td>Runs locally in minutes, exports to Zephyr Scale and TestRail</td></tr>
- </table>
-</div></section>
-
-<section id="security" class="alt"><div class="con two">
- <div><h2>Security and privacy</h2>
- <p class="sub" style="margin-bottom:0">QA TestPro runs on your computer and serves only to it. Code, tickets and specs are sent only to the Claude API (and fetched from your GitHub and Jira). Keys stay in a local settings file.</p></div>
- <ul class="check">
-  <li><b>Local only</b>: bound to 127.0.0.1, with Host checks against DNS rebinding and a request header against cross-site calls.</li>
-  <li><b>No secrets in knowledge</b>: .env, credential files and Postman header values are skipped.</li>
-  <li><b>Safe API QA</b>: read-only by default, requests stay on the base URL you give.</li>
-  <li><b>Accountable AI</b>: AI cases need human approval; every change is in the audit log.</li>
- </ul>
-</div></section>
-
-<section id="pilot" class="offer"><div class="con">
- <h2>Free one-sprint pilot</h2>
- <p class="sub" style="margin:0 auto 26px">I set QA TestPro up on one of your products, build its knowledge repository and deliver reviewed end-to-end test cases for one sprint of tickets. You keep the cases. Licensing, customisation, white-label and QA consulting are available after the pilot.</p>
- <div class="cta"><a class="btn p" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20pilot">Email me for a pilot</a><a class="btn s" href="https://www.linkedin.com/in/kunal-richards-qa/">LinkedIn</a><a class="btn s" href="QA_TestPro.pdf">One-page brochure (PDF)</a></div>
-</div></section>
-
-<footer><div class="con">
- <div>QA TestPro © 2026 Kunal Richards. All rights reserved.</div>
- <div>Built by <a href="https://kunalrichards.github.io/">Kunal Richards</a>, Senior QA Engineer (ISTQB CTFL) · <a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a> · +91 82003 79330</div>
+<footer><div class="wrap row">
+  <div>QA TestPro · designed and built by <a href="https://kunalrichards.github.io/">Kunal Richards</a>, Senior QA Engineer (ISTQB CTFL)</div>
+  <div><a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/kunal-richards-qa/">LinkedIn</a> &nbsp; +91 82003 79330</div>
 </div></footer>
 </body>
 </html>
