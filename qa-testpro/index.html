@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-
 /* product frame */
 .frame{margin:8px 0 0;border:1px solid var(--line2);border-radius:10px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.02),0 24px 60px -30px rgba(0,0,0,.18);overflow:hidden}
 .bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--tint)}
-.bar span{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.bar span{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}
 .bar .tabs{display:flex;gap:18px;margin-left:8px;overflow:auto;white-space:nowrap}
 .bar .tabs span.on{color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
 .fbody{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-
 .tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
 .tbl td{padding:12px 22px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
-.tbl code{font-family:var(--mono);font-size:12.5px}
+.tbl code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 .st{font-family:var(--mono);font-size:11.5px}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}
 .cap{font-size:12.5px;color:var(--mut);margin:12px 2px 0}
 /* sections */
@@ -111,8 +111,9 @@ pre.code .c{color:#8d8a82}pre.code .k{color:#d7b46a}pre.code .s{color:#9cc29a}
 .pilot ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .pilot li{border-top:1px solid #3a3a37;padding-top:16px;color:#c9c6be;font-size:15px}
 .pilot li b{display:block;color:#fff;font-weight:600;margin-bottom:6px;font-size:16px}
-.pilot .btn{background:#fff;color:var(--ink);border-color:#fff;margin-top:44px}
-.pilot .tlink{color:#fff;border-color:#55534e;margin-left:24px}
+.pcta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:44px}
+.pilot .btn{background:#fff;color:var(--ink);border-color:#fff}
+.pilot .tlink{color:#fff;border-color:#55534e}
 footer{padding:44px 0 56px;font-size:14px;color:var(--mut)}
 footer .row{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
 footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
@@ -129,10 +130,10 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
   .wrap{padding:0 20px}.hero{padding:60px 0 40px}section{padding:68px 0}
   .grid2,.steps{grid-template-columns:1fr}
   .nav .btn{padding:9px 14px;font-size:13.5px}
+  .bar>span:first-child{display:none}.bar .tabs{margin-left:0}
   .tbl .hide-s{display:none}.tbl th,.tbl td{padding:10px 14px}
   .cmp{font-size:13.5px}.cmp th,.cmp td{padding:11px 10px}
   .kpi{padding:16px}.kpi b{font-size:30px}
-  .pilot .tlink{margin-left:0;display:inline-block;margin-top:18px}
   .facts{gap:12px 22px}
 }
 </style>
@@ -310,13 +311,13 @@ test(<span class="s">'TC-118: Partial refund on a split-tender order'</span>, <s
     <li><b>Week 1 · Generate and review</b>Cited cases for the sprint's tickets, reviewed by your testers, plus a coverage baseline.</li>
     <li><b>Week 2 · Execute and measure</b>Cycles, Playwright runs and a closing report: coverage before and after, time saved, defects found.</li>
   </ol>
-  <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20pilot">Request a pilot</a><a class="tlink" href="QA_TestPro.pdf">Download the one-page brief</a>
+  <div class="pcta"><a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20pilot">Request a pilot</a><a class="tlink" href="QA_TestPro.pdf">Download the one-page brief</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap row">
   <div>QA TestPro · designed and built by <a href="https://kunalrichards.github.io/">Kunal Richards</a>, Senior QA Engineer (ISTQB CTFL)</div>
-  <div><a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/kunal-richards-qa/">LinkedIn</a> &nbsp; +91 82003 79330</div>
+  <div><a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/kunal-richards-qa/">LinkedIn</a> &nbsp; <span style="white-space:nowrap">+91 82003 79330</span></div>
 </div></footer>
 </body>
 </html>
