@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA TestPro - end-to-end QA, from requirement to bug report</title>
+<meta name="description" content="QA TestPro builds a cited knowledge base of your product, writes end-to-end test cases with Claude, manages reviews, cycles and traceability, and runs QA with Claude Code on your test environment.">
+<meta property="og:title" content="QA TestPro - end-to-end QA, from requirement to bug report">
+<meta property="og:description" content="Knowledge repository, AI test cases with citations, review queue, test management, MCP server and one-click QA with Claude.">
+<meta property="og:url" content="https://kunalrichards.github.io/qa-testpro/">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c8cff'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0f1a;--bg2:#111729;--card:#151c31;--line:#26304d;--txt:#e8ebf4;--mut:#9ba5bf;--acc:#6c8cff;--acc2:#a78bfa;--ok:#3ccf8e;--bad:#ff6b6b;--warn:#f5b84b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}
+.con{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .con{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--txt);text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;font-size:15px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mut);text-decoration:none}header nav a:hover{color:var(--txt)}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}.btn.s{border:1px solid var(--line);color:var(--txt)}
+.hero{padding:84px 0 60px;text-align:center;background:radial-gradient(800px 380px at 50% -40px,rgba(108,140,255,.22),transparent)}
+.kicker{display:inline-block;font-size:13px;color:var(--acc2);border:1px solid rgba(167,139,250,.35);border-radius:20px;padding:4px 12px;margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 auto 18px;max-width:860px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:760px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:64px 0}section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}.sub{color:var(--mut);max-width:760px;margin:0 0 34px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+.ico{font-size:22px;margin-bottom:8px}
+.pain li{margin:8px 0;color:var(--mut)}.pain b{color:var(--txt)}
+.flow{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:13px}
+.step h3{margin:6px 0 6px;font-size:15px}.step p{margin:0;color:var(--mut);font-size:14px}
+.mock{background:#0c1019;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;text-align:left;max-width:980px;margin:44px auto 0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mock .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}.mock .bar i{width:10px;height:10px;border-radius:50%;background:#3a4363}
+.mock .bar span{margin-left:10px;color:var(--mut);font-size:12px}
+.mock table{width:100%;border-collapse:collapse}.mock td,.mock th{padding:9px 12px;border-bottom:1px solid #1d2540;text-align:left;vertical-align:top}.mock th{color:var(--mut);font-weight:500}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:#2b2440;color:#c9b8ff;margin:2px 3px 0 0}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:#22304f;color:#b9c8ff}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+pre{background:#0c1019;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 Consolas,Menlo,monospace;color:#cfd7f2;margin:0}
+.check li{list-style:none;margin:9px 0;padding-left:26px;position:relative;color:var(--mut)}.check li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.check li b{color:var(--txt)}ul.check{padding:0;margin:0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}table.cmp td,table.cmp th{padding:12px;border-bottom:1px solid var(--line);text-align:left}table.cmp th{color:var(--mut);font-weight:600}
+table.cmp td:nth-child(2){color:var(--mut)}
+.offer{text-align:center;background:radial-gradient(700px 300px at 50% 0,rgba(167,139,250,.18),transparent)}
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .con{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:820px){.two{grid-template-columns:1fr}header nav{display:none}.mock{font-size:12px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<header><div class="con"><a class="logo" href="#"><i>✓</i>QA TestPro</a>
+<nav><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#claude">QA with Claude</a><a href="#security">Security</a><a href="#pilot">Pilot</a></nav>
+<a class="btn p hide-m" style="padding:8px 14px;font-size:14px" href="#pilot">Book a demo</a></div></header>
+
+<div class="hero"><div class="con">
+ <span class="kicker">AI-assisted QA workbench · powered by Claude</span>
+ <h1>End-to-end QA, <em>from requirement to bug report</em></h1>
+ <p class="lead">QA TestPro learns your product from its code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages reviews and test cycles, and can test a Jira ticket on your test environment with Claude Code in one click.</p>
+ <div class="cta"><a class="btn p" href="#pilot">Start a free one-sprint pilot</a><a class="btn s" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a demo</a></div>
+
+ <div class="mock" aria-label="Example review queue">
+  <div class="bar"><i></i><i></i><i></i><span>QA TestPro · Test management · Review queue (4)</span></div>
+  <table>
+   <tr><th>ID</th><th>Test case</th><th class="hide-m">Requirement</th><th>Type</th><th>Sources</th></tr>
+   <tr><td>TC-41</td><td>Order with 11 items is rejected with "Maximum 10 items per order"<div style="color:var(--mut)">4 steps · quantity 10 / 11 boundary</div></td><td class="hide-m">SHOP-212</td><td><span class="tag">Boundary</span></td><td><span class="pill">db:orders</span><span class="pill">rules:limits</span></td></tr>
+   <tr><td>TC-42</td><td>Delivered order cannot be cancelled by a customer</td><td class="hide-m">SHOP-212</td><td><span class="tag">Negative</span></td><td><span class="pill">openapi:orders</span><span class="pill">SHOP-188</span></td></tr>
+   <tr><td>TC-43</td><td>Admin refund updates order status and sends the e-mail</td><td class="hide-m">SHOP-212</td><td><span class="tag">E2E</span></td><td><span class="pill">kb:Refund flow</span><span class="pill">file:src/refunds.ts</span></td></tr>
+   <tr><td>TC-44</td><td>Regression: coupon applied twice on retry (past defect)</td><td class="hide-m">SHOP-212</td><td><span class="tag">Regression</span></td><td><span class="pill">defects:shop</span></td></tr>
+  </table>
+ </div>
+ <p style="color:var(--mut);font-size:13px;margin-top:10px">Illustration with sample data.</p>
+</div></div>
+
+<section id="problem"><div class="con">
+ <h2>The QA problem it solves</h2>
+ <p class="sub">Most QA time is not spent testing. It is spent finding out how the product works and writing the same kinds of cases again.</p>
+ <div class="grid g2">
+  <div class="card"><ul class="pain" style="margin:0;padding-left:18px">
+   <li><b>Knowledge is scattered</b>: code, Swagger, Postman, DB schema, Confluence, old bugs and people's heads.</li>
+   <li><b>Test cases are slow to write</b> and miss boundaries, roles, negative paths and regressions of past defects.</li>
+   <li><b>AI tools guess</b>: generic cases with no link to your real rules, fields and limits.</li></ul></div>
+  <div class="card"><ul class="pain" style="margin:0;padding-left:18px">
+   <li><b>No trust in AI output</b>: nobody knows where a generated case came from or who checked it.</li>
+   <li><b>Execution is disconnected</b>: cases in one tool, runs in a spreadsheet, bugs somewhere else.</li>
+   <li><b>No traceability</b> from requirement to case to result to defect when a release decision is due.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" class="alt"><div class="con">
+ <h2>How it works, end to end</h2>
+ <p class="sub">One workflow from "what does the product do" to "is this ticket ready to ship".</p>
+ <div class="flow">
+  <div class="step"><h3>Learn the product</h3><p>GitHub or a local folder, OpenAPI, Postman, SQL schema, docs, business rules, QA conventions, Jira defect history and existing test cases.</p></div>
+  <div class="step"><h3>Write cited cases</h3><p>From Jira tickets or a pasted requirement. Every case lists its sources, then a QA review pass improves the set.</p></div>
+  <div class="step"><h3>Human review</h3><p>Approve, edit or reject with a reason. QA TestPro learns your team's corrections for the next run.</p></div>
+  <div class="step"><h3>Plan cycles</h3><p>Repository with versions, test cycles per environment, priorities and automation candidates.</p></div>
+  <div class="step"><h3>Execute</h3><p>Manual execution with results and defects, API QA runs, or QA with Claude on your test environment.</p></div>
+  <div class="step"><h3>Report and trace</h3><p>Requirement traceability, pass rates, defects, HTML reports and exports to Zephyr Scale, TestRail and CSV.</p></div>
+ </div>
+</div></section>
+
+<section id="features"><div class="con">
+ <h2>Everything a QA team needs in one place</h2>
+ <p class="sub">Built by a QA engineer for QA teams: manual testers stay in control, AI does the heavy lifting.</p>
+ <div class="grid g3">
+  <div class="card"><div class="ico">🧠</div><h3>Knowledge repository</h3><p>Claude reads the code and writes modules, flows, business rules, APIs, data model and risky areas with file citations. Add API specs, Postman, DB schema, docs, rules and past defects. Everything is searchable.</p></div>
+  <div class="card"><div class="ico">📎</div><h3>Cases with citations</h3><p>Each generated case says where it came from: a Jira key, a file, an endpoint, a table, a business rule or a past defect. Reviewers can check it in seconds.</p></div>
+  <div class="card"><div class="ico">✅</div><h3>Review queue that learns</h3><p>AI cases wait for approval. Edits and rejection reasons become team feedback that later generations follow.</p></div>
+  <div class="card"><div class="ico">🗂️</div><h3>Test management</h3><p>Repository with versions and history, statuses, cycles, execution with Pass / Fail / Blocked, defects, dashboards and an audit log of every change by people and AI.</p></div>
+  <div class="card"><div class="ico">🔌</div><h3>API QA with Claude</h3><p>Claude plans API tests from the knowledge or an OpenAPI spec, the tool runs them on your test environment (read-only by default) and Claude writes the bug reports.</p></div>
+  <div class="card"><div class="ico">🧩</div><h3>MCP server</h3><p>Use the knowledge, cases and cycles from Claude Code, Claude Desktop, Cursor or any MCP client: search_knowledge, create_test_cases, create_cycle, record_result and more.</p></div>
+  <div class="card"><div class="ico">🔗</div><h3>Jira and exports</h3><p>Read tickets and defect history from Jira Cloud. Export to Zephyr Scale CSV, TestRail CSV, Excel CSV, Markdown and HTML reports.</p></div>
+  <div class="card"><div class="ico">🖥️</div><h3>Runs on your machine</h3><p>A small Python app, no database or Docker to set up. Your data stays in a local folder.</p></div>
+  <div class="card"><div class="ico">⚙️</div><h3>Your choice of model</h3><p>Claude Opus, Sonnet or Haiku with adjustable effort, prompt caching and structured outputs for reliable results.</p></div>
+ </div>
+</div></section>
+
+<section id="claude" class="alt"><div class="con two">
+ <div>
+  <h2>QA with Claude: one click per ticket</h2>
+  <p class="sub" style="margin-bottom:18px">Pick a project, enter a Jira key or paste a requirement, give the test environment URL and press the button. Claude Code opens with a QA mission:</p>
+  <ul class="check">
+   <li><b>Understands</b> the ticket using the project knowledge over MCP.</li>
+   <li><b>Designs</b> end-to-end cases with citations and sends them to your review queue.</li>
+   <li><b>Creates a test cycle</b> and runs it on the test environment: browser via Playwright MCP, APIs over HTTP.</li>
+   <li><b>Records every result</b> in QA TestPro with the actual behaviour and defects.</li>
+   <li><b>Writes a bug report</b> with steps, expected vs actual, severity and evidence.</li>
+  </ul>
+  <p style="color:var(--mut);font-size:14px;margin-top:14px">Guard rails: test environments only, a result is marked Pass only after Claude performed the steps and saw the outcome, no captcha bypassing, and every action appears in the audit log.</p>
+ </div>
+ <pre># Connect QA TestPro to Claude Code
+claude mcp add qa-testpro -- python mcp_server.py
+
+# Tools available to the agent
+search_knowledge   get_knowledge   get_requirement
+list_test_cases    get_test_case
+create_test_cases  update_test_case
+create_cycle       record_result   get_cycle
+
+# Example result recorded by Claude
+CY-3  TC-41  <span class="bad">Fail</span>  "Order with 11 items was accepted
+             (HTTP 201)"  defect: Quantity limit not enforced
+CY-3  TC-42  <span class="ok">Pass</span>  "Cancel button hidden; API 409"</pre>
+</div></section>
+
+<section><div class="con">
+ <h2>Why teams choose QA TestPro</h2>
+ <p class="sub">The difference is grounding, control and the whole loop in one tool.</p>
+ <table class="cmp">
+  <tr><th></th><th>Typical AI test case generator</th><th>QA TestPro</th></tr>
+  <tr><td>Product knowledge</td><td>Ticket text only</td><td>Code, APIs, DB schema, docs, rules and past defects</td></tr>
+  <tr><td>Trust</td><td>No sources</td><td>Citations on every case, human review queue</td></tr>
+  <tr><td>Learning</td><td>Same mistakes every time</td><td>Learns from your team's edits and rejections</td></tr>
+  <tr><td>Execution</td><td>Separate tool</td><td>Cycles, results, defects, traceability, API QA and QA with Claude</td></tr>
+  <tr><td>Agents</td><td>Closed</td><td>Open MCP server for Claude Code, Cursor and others</td></tr>
+  <tr><td>Setup</td><td>Cloud account and migration</td><td>Runs locally in minutes, exports to Zephyr Scale and TestRail</td></tr>
+ </table>
+</div></section>
+
+<section id="security" class="alt"><div class="con two">
+ <div><h2>Security and privacy</h2>
+ <p class="sub" style="margin-bottom:0">QA TestPro runs on your computer and serves only to it. Code, tickets and specs are sent only to the Claude API (and fetched from your GitHub and Jira). Keys stay in a local settings file.</p></div>
+ <ul class="check">
+  <li><b>Local only</b>: bound to 127.0.0.1, with Host checks against DNS rebinding and a request header against cross-site calls.</li>
+  <li><b>No secrets in knowledge</b>: .env, credential files and Postman header values are skipped.</li>
+  <li><b>Safe API QA</b>: read-only by default, requests stay on the base URL you give.</li>
+  <li><b>Accountable AI</b>: AI cases need human approval; every change is in the audit log.</li>
+ </ul>
+</div></section>
+
+<section id="pilot" class="offer"><div class="con">
+ <h2>Free one-sprint pilot</h2>
+ <p class="sub" style="margin:0 auto 26px">I set QA TestPro up on one of your products, build its knowledge repository and deliver reviewed end-to-end test cases for one sprint of tickets. You keep the cases. Licensing, customisation, white-label and QA consulting are available after the pilot.</p>
+ <div class="cta"><a class="btn p" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20pilot">Email me for a pilot</a><a class="btn s" href="https://www.linkedin.com/in/kunal-richards-qa/">LinkedIn</a><a class="btn s" href="QA_TestPro.pdf">One-page brochure (PDF)</a></div>
+</div></section>
+
+<footer><div class="con">
+ <div>QA TestPro © 2026 Kunal Richards. All rights reserved.</div>
+ <div>Built by <a href="https://kunalrichards.github.io/">Kunal Richards</a>, Senior QA Engineer (ISTQB CTFL) · <a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a> · +91 82003 79330</div>
+</div></footer>
+</body>
+</html>
