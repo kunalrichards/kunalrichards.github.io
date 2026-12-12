@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QA TestPro: the QA workbench that knows your product</title>
-<meta name="description" content="QA TestPro learns your product from code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages review and test cycles, maps test coverage, automates with Playwright, runs API and load tests and reports release readiness. Runs on your machine with your choice of Claude model.">
+<meta name="description" content="QA TestPro is a RAG-powered QA workbench. It learns your product from code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages review and test cycles, maps test coverage, automates with Playwright, runs API and load tests and reports release readiness. Runs on your machine with your choice of Claude model.">
 <meta property="og:title" content="QA TestPro: the QA workbench that knows your product">
-<meta property="og:description" content="Knowledge repository, cited test cases, review that learns, test management, coverage map, Playwright automation, API QA, performance and load testing, dashboard and QA status report, QA with Claude Code.">
+<meta property="og:description" content="RAG knowledge repository, cited test cases, review that learns, test management, coverage map, Playwright automation, API QA, performance and load testing, dashboard and QA status report, QA with Claude Code.">
 <meta property="og:url" content="https://kunalrichards.github.io/qa-testpro/">
 <meta property="og:type" content="website">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -148,9 +148,9 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
 
 <main id="top">
 <div class="wrap hero">
-  <div class="mono">End-to-end QA workbench · runs on your machine · built on Claude</div>
+  <div class="mono">End-to-end QA workbench · RAG on your own product knowledge · built on Claude</div>
   <h1>Test cases written by something that <em>has read your product.</em></h1>
-  <p class="lede">QA TestPro learns your application from its code, API specs, database schema, documents and defect history. Then it writes cited end-to-end test cases, routes them through human review, manages your cycles, automates with Playwright, tests your APIs, load-tests your services, shows what is still untested and reports release readiness on one dashboard.</p>
+  <p class="lede">QA TestPro builds a RAG knowledge base of your application from its code, API specs, database schema, documents and defect history. For every task it retrieves the relevant passages and grounds Claude in them. Then it writes cited end-to-end test cases, routes them through human review, manages your cycles, automates with Playwright, tests your APIs, load-tests your services, shows what is still untested and reports release readiness on one dashboard.</p>
   <div class="cta">
     <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a 30-minute demo</a>
     <a class="tlink" href="#how">See how it works &rarr;</a>
@@ -193,7 +193,7 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
     <p>Each step feeds the next. Nothing is a separate tool you have to stitch together.</p>
   </div></div>
   <div class="steps">
-    <div class="step"><div class="mono">Step 01</div><h3>Learn the product</h3><p>Connect a GitHub repo or folder, OpenAPI and Postman collections, the SQL schema, PRDs, business rules, QA conventions, Jira defect history and your existing cases.</p></div>
+    <div class="step"><div class="mono">Step 01</div><h3>Learn the product (RAG)</h3><p>Everything is indexed into a retrieval knowledge base. Connect a GitHub repo or folder, OpenAPI and Postman collections, the SQL schema, PRDs, business rules, QA conventions, Jira defect history and your existing cases.</p></div>
     <div class="step"><div class="mono">Step 02</div><h3>Write cited test cases</h3><p>From a Jira ticket or a pasted requirement: happy path, negative, boundary, roles, state changes, API and regression of past defects, each with its sources.</p></div>
     <div class="step"><div class="mono">Step 03</div><h3>Review, and it learns</h3><p>Cases land in a review queue. Approve, edit or reject with a reason. Your edits and rejections shape the next generation for that project.</p></div>
     <div class="step"><div class="mono">Step 04</div><h3>Manage and execute</h3><p>Versioned repository, test cycles, Pass / Fail / Blocked with defects, requirement traceability, dashboards and an audit log of every change.</p></div>
@@ -211,7 +211,7 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
     <p>Built for manual and AI-assisted QA teams who want leverage without giving up review and control.</p>
   </div></div>
   <div class="caps">
-    <div class="cap-i"><span class="mono">01</span><div><h3>Knowledge repository</h3><p>One searchable, cited knowledge base per product: code, API specs, Postman, database schema, docs, rules, conventions, defects and existing cases.</p></div></div>
+    <div class="cap-i"><span class="mono">01</span><div><h3>RAG knowledge repository</h3><p>Retrieval-augmented generation: each request pulls the most relevant passages, with citation ids, from one knowledge base per product: code, API specs, Postman, database schema, docs, rules, conventions, defects and existing cases.</p></div></div>
     <div class="cap-i"><span class="mono">02</span><div><h3>Cited end-to-end test cases</h3><p>Every case lists the tickets, files and knowledge ids that justify it, with a second QA-lead review pass before it reaches you.</p></div></div>
     <div class="cap-i"><span class="mono">03</span><div><h3>Review queue that learns</h3><p>Human approval for every AI case. Edits and rejection reasons become team guidance for future generations.</p></div></div>
     <div class="cap-i"><span class="mono">04</span><div><h3>Test management</h3><p>Repository with history, cycles, execution, defects, traceability per requirement, cycle reports and a full audit trail of people and AI.</p></div></div>
@@ -339,7 +339,7 @@ test(<span class="s">'TC-118: Partial refund on a split-tender order'</span>, <s
   <div style="overflow-x:auto">
   <table class="cmp">
     <tr><th></th><th>Generic AI chat</th><th>Classic test manager</th><th class="us">QA TestPro</th></tr>
-    <tr><td>Knows your code, APIs, schema and defects</td><td>No</td><td>No</td><td class="us y">Yes, with citations</td></tr>
+    <tr><td>Knows your code, APIs, schema and defects</td><td>No</td><td>No</td><td class="us y">Yes, RAG with citations</td></tr>
     <tr><td>Writes end-to-end test cases</td><td>Generic</td><td>Manual</td><td class="us y">Grounded, reviewed</td></tr>
     <tr><td>Learns from your reviewers</td><td>No</td><td>No</td><td class="us y">Yes</td></tr>
     <tr><td>Cycles, traceability, audit trail</td><td>No</td><td>Yes</td><td class="us y">Yes</td></tr>
