@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QA TestPro: the QA workbench that knows your product</title>
+<title>QA TestPro: the end-to-end AI QA solution (AI-STLC)</title>
 <meta name="description" content="QA TestPro is a RAG-powered QA workbench. It learns your product from code, API specs, database schema, docs and past defects, then writes cited end-to-end test cases, manages review and test cycles, maps test coverage, automates with Playwright, runs API and load tests and reports release readiness. Runs on your machine with your choice of Claude model.">
-<meta property="og:title" content="QA TestPro: the QA workbench that knows your product">
+<meta property="og:title" content="QA TestPro: the end-to-end AI QA solution (AI-STLC)">
 <meta property="og:description" content="RAG knowledge repository, cited test cases, review that learns, test management, coverage map, Playwright automation, API QA, performance and load testing, dashboard and QA status report, QA with Claude Code.">
 <meta property="og:url" content="https://kunalrichards.github.io/qa-testpro/">
 <meta property="og:type" content="website">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <style>
 :root{
   --ink:#111111;--ink2:#3d3d3d;--mut:#6b6b6b;--line:#e4e2dd;--line2:#d6d3cc;--bg:#fbfaf7;--card:#ffffff;--tint:#f3f1ec;
@@ -29,8 +30,8 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:28px;height:64px}
 .brand{font-weight:650;letter-spacing:-.01em;text-decoration:none;font-size:17px;display:flex;align-items:center;gap:9px}
-.brand i{width:18px;height:18px;background:var(--ink);display:inline-block;border-radius:3px;position:relative}
-.brand i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.brand img{width:26px;height:26px;display:block}.brand b{color:var(--acc);font-weight:650}
+
 .links{display:flex;gap:24px;margin-left:12px}
 .links a{text-decoration:none;color:var(--ink2);font-size:14.5px}.links a:hover{color:var(--ink)}
 .nav .btn{margin-left:auto}
@@ -40,7 +41,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-
 /* hero */
 .hero{padding-top:96px;padding-bottom:56px}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6.2vw,76px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 26px;max-width:15ch}
-.hero h1 em{font-style:italic}
+.hero h1 em{font-style:italic}.hero .flow{color:var(--acc);margin:-8px 0 22px;line-height:1.9;letter-spacing:.06em;font-size:11px}
 .lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink2);max-width:640px;margin:0 0 34px}
 .cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
@@ -141,15 +142,16 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
 <body>
 
 <header><div class="wrap nav">
-  <a class="brand" href="#top"><i></i>QA TestPro</a>
+  <a class="brand" href="#top"><img src="logo-mark.svg" alt="" width="26" height="26"><span>QA Test<b>Pro</b></span></a>
   <nav class="links"><a href="#how">How it works</a><a href="#product">Product</a><a href="#coverage">Coverage</a><a href="#automation">Automation</a><a href="#security">Security</a></nav>
   <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a demo</a>
 </div></header>
 
 <main id="top">
 <div class="wrap hero">
-  <div class="mono">End-to-end QA workbench · RAG on your own product knowledge · built on Claude</div>
-  <h1>Test cases written by something that <em>has read your product.</em></h1>
+  <div class="mono">AI-STLC · The end-to-end QA solution · built on Claude</div>
+  <h1>End-to-end QA, <em>from the first requirement to the final release.</em></h1>
+  <p class="flow mono">Requirements &rarr; Code &rarr; Test cases &rarr; Review &rarr; Test management &rarr; Automation &rarr; API &amp; load &rarr; Coverage &rarr; Release report</p>
   <p class="lede">QA TestPro builds a RAG knowledge base of your application from its code, API specs, database schema, documents and defect history. For every task it retrieves the relevant passages and grounds Claude in them. Then it writes cited end-to-end test cases, routes them through human review, manages your cycles, automates with Playwright, tests your APIs, load-tests your services, shows what is still untested and reports release readiness on one dashboard.</p>
   <div class="cta">
     <a class="btn" href="mailto:kunalrichards4@gmail.com?subject=QA%20TestPro%20demo">Book a 30-minute demo</a>
