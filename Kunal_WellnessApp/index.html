@@ -448,22 +448,22 @@ input:focus-visible{
     <h2 class="set-title" id="set-modal-title"><span aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></span> Session Settings</h2>
     <div class="set-row">
       <div class="set-label"><div>Focus duration</div><div class="set-desc">Main work session length</div></div>
-      <input class="set-input" type="number" id="set-focus" min="1" max="90" value="25">
+      <input class="set-input" type="number" id="set-focus" aria-label="Focus duration in minutes" min="1" max="90" value="25">
       <span class="set-unit">min</span>
     </div>
     <div class="set-row">
       <div class="set-label"><div>Short break</div><div class="set-desc">Between sessions</div></div>
-      <input class="set-input" type="number" id="set-short" min="1" max="30" value="5">
+      <input class="set-input" type="number" id="set-short" aria-label="Short break in minutes" min="1" max="30" value="5">
       <span class="set-unit">min</span>
     </div>
     <div class="set-row">
       <div class="set-label"><div>Long break</div><div class="set-desc">After every 4 sessions</div></div>
-      <input class="set-input" type="number" id="set-long" min="5" max="60" value="15">
+      <input class="set-input" type="number" id="set-long" aria-label="Long break in minutes" min="5" max="60" value="15">
       <span class="set-unit">min</span>
     </div>
     <div class="set-row">
       <div class="set-label"><div>Audio feedback</div><div class="set-desc">Soft tones when sessions end</div></div>
-      <input type="checkbox" id="set-audio" checked style="width:24px;height:24px;cursor:pointer;accent-color:var(--accent);">
+      <input type="checkbox" id="set-audio" aria-label="Audio feedback" checked style="width:24px;height:24px;cursor:pointer;accent-color:var(--accent);">
     </div>
     <div style="display:flex;gap:.8rem;margin-top:1.3rem;">
       <button class="btn btn-green" style="flex:1" onclick="saveSettings()">Save Settings</button>
