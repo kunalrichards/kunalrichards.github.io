@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kunal Richards — CV | Senior QA Engineer (Remote) · Manual &amp; AI-assisted QA</title>
+<title>Kunal Richards — CV | Senior QA Engineer · Manual &amp; AI-assisted QA</title>
 <meta name="description" content="Kunal Richards — Senior QA Engineer, 8 years, ISTQB CTFL. Manual &amp; functional QA with AI-assisted automation. Selenium, API &amp; insurance-domain testing. Full CV / resume. Ahmedabad, India.">
 <meta name="author" content="Kunal Richards">
 <meta name="robots" content="index,follow">
@@ -117,6 +117,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .edu-sch{font-size:.77rem;color:#4a5568;}
 .edu-yr{font-size:.7rem;color:#5a6577;}
 
+/* Readable minimum text size on screen; print keeps its compact sizes */
+@media screen{
+  .ai-strip-label,.ai-chip,.sb-h,.sb-group,.cert span,.lang-row span,.proj-sb-tag,.ms-h,.exp-per,.edu-yr{font-size:.75rem;}
+  .proj-sb-desc,.vibe-desc{font-size:.76rem;}
+  .cv-ci a{display:inline-flex;align-items:center;min-height:28px;}
+}
 @media print{
   /* Force backgrounds/gradients to print — without this the dark header drops out
      and the white name/contacts print invisibly on white paper */
