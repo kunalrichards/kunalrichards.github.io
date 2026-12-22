@@ -182,7 +182,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.9);backdrop-
 .tlink{font-size:14.5px;font-weight:550;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}.tlink:hover{border-color:var(--ink)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-top:44px;padding-bottom:36px}
-h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}h1 em,h2 em{font-style:italic}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}h1 em,h2 em{font-style:normal}
 .hero h1{font-size:clamp(34px,4.1vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
 .lede{font-size:18px;line-height:1.6;color:var(--ink2);margin:0 0 26px}
 .cta{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
@@ -202,7 +202,7 @@ h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}h1 em,h2 em{fon
 /* product frame */
 .frame{margin:8px 0 0;border:1px solid var(--line2);border-radius:10px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.02),0 24px 60px -30px rgba(0,0,0,.18);overflow:hidden}
 .bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--tint)}
-.bar span{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}
+.bar span{font-family:var(--mono);font-size:13px;color:var(--mut);white-space:nowrap}
 .bar .tabs{display:flex;gap:18px;margin-left:8px;overflow:auto;white-space:nowrap}
 .bar .tabs span.on{color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
 .fbody{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -211,17 +211,17 @@ h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}h1 em,h2 em{fon
 .kpi small{color:var(--mut);font-size:13px}
 .meter{height:3px;background:var(--line);margin-top:12px}.meter i{display:block;height:3px;background:var(--ink)}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
 .tbl td{padding:12px 22px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
-.tbl code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
-.st{font-family:var(--mono);font-size:11.5px}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}
-.cap{font-size:12.5px;color:var(--mut);margin:12px 2px 0}
+.tbl code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.st{font-family:var(--mono);font-size:13px}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}
+.cap{font-size:13px;color:var(--mut);margin:12px 2px 0}
 /* sections */
 section{padding:76px 0;border-top:1px solid var(--line)}
 .sh{margin-bottom:40px}
 .sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px}
-.sh h2 em{font-style:italic}
+.sh h2 em{font-style:normal}
 .sh>div{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:end}.sh>div h2:only-child{grid-column:1/-1}.sh h2{margin:0!important}.sh p{color:var(--ink2);font-size:17.5px;margin:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .box{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:26px}
@@ -244,9 +244,9 @@ section{padding:76px 0;border-top:1px solid var(--line)}
 .split ul{list-style:none;padding:0;margin:24px 0 0}
 .split li{padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink2)}
 .split li b{color:var(--ink);font-weight:600}
-pre.code{margin:0;padding:22px;font:12.5px/1.7 var(--mono);color:#e9e7e1;background:#151514;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+pre.code{margin:0;padding:22px;font:13px/1.7 var(--mono);color:#e9e7e1;background:#151514;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
 pre.code .c{color:#8d8a82}pre.code .k{color:#d7b46a}pre.code .s{color:#9cc29a}
-.runlog{padding:16px 22px;font:12.5px/1.8 var(--mono);border-top:1px solid #2a2a28;background:#1b1b19;color:#cfccc4}
+.runlog{padding:16px 22px;font:13px/1.8 var(--mono);border-top:1px solid #2a2a28;background:#1b1b19;color:#cfccc4}
 .runlog .p{color:#7fc49b}.runlog .f{color:#e07a72}.runlog .k2{color:#8d8a82}
 /* compare */
 .cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line2)}
@@ -284,11 +284,11 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
 @media (max-width:640px){
   .wrap{padding:0 20px}.hero{padding-top:32px;padding-bottom:28px}section{padding:56px 0}.caps{grid-template-columns:1fr;gap:26px}
   .flow{grid-template-columns:1fr 1fr}.flow li:nth-child(even){border-right:0}.flow li:nth-child(-n+6){border-bottom:1px solid var(--line)}
-  .grid2,.steps{grid-template-columns:1fr}pre.code{font-size:12.5px;padding:16px}.runlog{font-size:12.5px;padding:14px 16px}
+  .grid2,.steps{grid-template-columns:1fr}pre.code{font-size:13px;padding:16px}.runlog{font-size:13px;padding:14px 16px}
   .nav .btn{padding:11px 14px;font-size:14px}
   .bar>span:first-child{display:none}.bar .tabs{margin-left:0}.bar .tabs span:nth-child(1),.bar .tabs span:nth-child(2),.bar .tabs span:nth-child(6){display:none}
   .tbl .hide-s{display:none}.tbl th,.tbl td{padding:10px 14px}
-  .cmp{font-size:13px;table-layout:fixed}.cmp th,.cmp td{padding:10px 7px;overflow-wrap:anywhere;hyphens:auto}.cmp th{font-size:12px;letter-spacing:0;text-transform:none}
+  .cmp{font-size:13px;table-layout:fixed}.cmp th,.cmp td{padding:10px 7px;overflow-wrap:anywhere;hyphens:auto}.cmp th{font-size:13px;letter-spacing:0;text-transform:none}
   .kpi{padding:16px}.kpi b{font-size:30px}
   .facts{gap:12px 22px}
 }
@@ -360,7 +360,10 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--li
     <div class="cap-i"><h3>API QA</h3><p>API tests planned from the knowledge or an OpenAPI spec, run against your test environment (read-only by default) and judged with bug reports.</p></div>
     <div class="cap-i"><h3>QA with Claude Code</h3><p>One button opens Claude Code with a QA mission for a Jira ticket: it designs cases, creates a cycle, tests the build in a browser and writes the report.</p></div>
     <div class="cap-i"><h3>MCP server</h3><p>Knowledge, test cases, cycles, coverage and results as tools for Claude Code, Claude Desktop, Cursor and any MCP client.</p></div>
-    <div class="cap-i"><h3>Jira and exports</h3><p>Reads Jira tickets and defect history. Exports to Zephyr Scale, TestRail, Excel CSV, Markdown and HTML reports.</p></div>
+    <div class="cap-i"><h3>Hard test data</h3><p>Ready values that often break products: long and non-Latin names, emoji, exact limits and one past them, negative and empty. Copy one, or save the set as a draft test case.</p></div>
+    <div class="cap-i"><h3>Jira</h3><p>Reads Jira tickets and defect history, so past bugs feed the next set of cases.</p></div>
+    <div class="cap-i"><h3>Exports</h3><p>Zephyr Scale CSV, TestRail CSV, Excel CSV, Markdown and HTML reports.</p></div>
+    <div class="cap-i"><h3>Audit log</h3><p>Every change to a case or a result is recorded, whether a person or AI made it.</p></div>
   </div>
 </div></section>
 
