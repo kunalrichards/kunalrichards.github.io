@@ -149,13 +149,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   /* wrapped date becomes a deliberate full-width meta line under the company, not an orphaned fragment */
   .exp-top .exp-per{width:100%;white-space:normal;margin-top:.1rem;}
 }
+
+/* 2026-12 refresh: larger type on screen, compact in print */
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.cv-title-line{display:block;font-size:1.05rem;opacity:.95;max-width:62ch;}
+.cv-loc,.cv-ci{font-size:.95rem;opacity:.95;}
+.sb-h,.ms-h{text-transform:none;letter-spacing:0;font-size:1.15rem;}
+.sb-group{text-transform:none;letter-spacing:0;font-size:.95rem;}
+.sbi,.cert strong,.lang-row,.lang-row span{font-size:.92rem;}
+.cert span,.exp-per,.edu-yr{font-size:.88rem;}
+.lang-row span,.cert span,.exp-per,.edu-yr{color:#4a5568;}
+.summary{font-size:1rem;line-height:1.7;}
+.summary+.summary{margin-top:.6rem;}
+.exp-co{font-size:1.1rem;}.exp-role,.edu-deg,.vibe-card-name{font-size:1rem;}
+.exp-ul li,.edu-sch,.vibe-desc{font-size:.95rem;line-height:1.55;}
+.exp-ul li{padding-left:1.1rem;}
+.proj-sb-tag{font-size:.82rem;padding:.12rem .45rem;}
+.vibe-tags{gap:.3rem;margin-bottom:.5rem;}
+.cv-link{color:#1e4d8c;font-weight:700;}
+.vibe-feat{grid-column:1/-1;}
+.cv-shot{display:block;margin-top:.8rem;}
+.cv-shot img{display:block;width:100%;height:auto;border-radius:6px;}
+@media screen{
+  .cv{max-width:1080px;}
+  .cv-body{grid-template-columns:280px minmax(0,1fr);}
+  .cv-ci a{min-height:44px;}
+  .cv-contacts{gap:0 1.4rem;}
+  .np-back{color:#fff!important;}
+  a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px;}
+}
+@media screen and (min-width:900px){.vibe-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.2rem;grid-auto-flow:row;align-items:start;}.vibe-feat .cv-shot{grid-column:2;grid-row:1/4;margin:0;}.vibe-feat{grid-template-rows:auto auto 1fr;}}
+@media screen and (max-width:700px){.cv-body{grid-template-columns:minmax(0,1fr);}.cv-head{padding:1.4rem 1.3rem;gap:1rem;}}
+@media screen{.cv-ci{padding:0;}}
+@media screen and (max-width:700px){.cv-contacts{flex-direction:column;align-items:flex-start;gap:0;}}
+@media print{html{font-size:12px;}.ms-tools{break-before:page;}.cv-shot{display:none;}.cv-ci a{min-height:0;}}
 </style>
 </head>
 <body>
 
 <div class="no-print">
   <a href="index.html" class="np-back">← Back to Portfolio</a>
-  <button class="np-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button class="np-btn" onclick="window.print()">Print or save as PDF</button>
 </div>
 
 <div class="cv">
@@ -165,24 +199,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <img src="kunal-photo.jpg" alt="Kunal Richards — Senior QA Engineer" class="cv-photo" width="100" height="120" loading="eager" decoding="async">
     <div class="cv-head-text">
       <h1 class="cv-name">Kunal Richards</h1>
-      <div class="cv-title-line"><span>Senior QA Engineer</span><span>ISTQB CTFL</span><span>Manual &amp; Functional QA</span><span>AI-assisted Automation (Selenium · Python · Java)</span><span>Insurance · Security · ITSM</span></div>
-      <div class="cv-loc"><span class="cv-ci-ico" aria-hidden="true">📍</span>Ahmedabad, India</div>
+      <div class="cv-title-line">Senior QA Engineer, ISTQB CTFL certified. 8 years in manual, functional and API testing, with Selenium automation and AI-assisted QA.</div>
+      <div class="cv-loc"><span class="cv-ci-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11.500a7 7 0 0114 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Ahmedabad, India</div>
       <div class="cv-contacts">
-        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true">✉</span><a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a></div>
-        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true">📱</span>+91 82003 79330</div>
-        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true">💼</span><a href="https://www.linkedin.com/in/kunal-richards-qa" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunal-richards-qa</a></div>
-        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true">🐙</span><a href="https://github.com/kunalrichards" target="_blank" rel="noopener noreferrer">github.com/kunalrichards</a></div>
-      </div>
-      <div class="ai-strip">
-        <span class="ai-strip-label">AI Stack:</span>
-        <span class="ai-chip">Claude AI</span>
-        <span class="ai-chip">Claude Code CLI</span>
-        <span class="ai-chip">GitHub Copilot</span>
-        <span class="ai-chip">Cursor IDE</span>
-        <span class="ai-chip">OpenAI APIs</span>
-        <span class="ai-chip">MCP Servers</span>
-        <span class="ai-chip">Prompt Engineering</span>
-        <span class="ai-chip">AI-Assisted Development</span>
+        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><a href="mailto:kunalrichards4@gmail.com">kunalrichards4@gmail.com</a></div>
+        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 2a12 12 0 005.5 5.500l2-2.5 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg></span><a href="tel:+918200379330">+91 82003 79330</a></div>
+        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/></svg></span><a href="https://www.linkedin.com/in/kunal-richards-qa" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunal-richards-qa</a></div>
+        <div class="cv-ci"><span class="cv-ci-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5m8-10l5 5-5 5"/></svg></span><a href="https://github.com/kunalrichards" target="_blank" rel="noopener noreferrer">github.com/kunalrichards</a></div>
       </div>
     </div>
   </div>
@@ -206,16 +229,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <div class="sbi">RestAssured · Maven · Allure</div>
         <div class="sb-group">Languages</div>
         <div class="sbi">Python · Java · JavaScript · TypeScript</div>
-        <div class="sb-group">AI-Assisted QA · 2026</div>
+        <div class="sb-group">AI-Assisted QA</div>
         <div class="sbi">Claude AI + Claude Code CLI</div>
         <div class="sbi">GitHub Copilot · Cursor IDE</div>
         <div class="sbi">OpenAI APIs · MCP Servers</div>
         <div class="sbi">Prompt Engineering</div>
-        <div class="sbi">AI-Assisted Development (full-stack builds)</div>
         <div class="sb-group">Frameworks &amp; Platforms</div>
         <div class="sbi">Node.js · Express · React · Vite</div>
-        <div class="sbi">Selenium (Python + Java/TestNG)</div>
-        <div class="sbi">RestAssured · Maven · Allure</div>
         <div class="sbi">Git · SQLite · REST APIs</div>
         <div class="sb-group">QA Tools</div>
         <div class="sbi">JIRA · Zephyr · Xray · TestRail</div>
@@ -239,35 +259,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       </div>
 
       <div class="sb-sec">
-        <h2 class="sb-h">Key Projects</h2>
-        <div class="proj-sb">
-          <div class="proj-sb-name"><a href="https://kunalrichards.github.io/qa-testpro/" style="color:inherit">QA TestPro</a></div>
-          <div class="proj-sb-tags"><span class="proj-sb-tag">Python</span><span class="proj-sb-tag">Claude API</span><span class="proj-sb-tag">MCP</span></div>
-          <div class="proj-sb-desc">My own AI QA and test management tool</div>
-        </div>
-        <div class="proj-sb">
-          <div class="proj-sb-name">AI Bug Reporter</div>
-          <div class="proj-sb-tags"><span class="proj-sb-tag">Node.js</span><span class="proj-sb-tag">React</span><span class="proj-sb-tag">Claude AI</span></div>
-          <div class="proj-sb-desc">Jira → Claude AI → complete, consistently structured bug report</div>
-        </div>
-        <div class="proj-sb">
-          <div class="proj-sb-name">Test Coverage Analyser</div>
-          <div class="proj-sb-tags"><span class="proj-sb-tag">React</span><span class="proj-sb-tag">Zephyr API</span><span class="proj-sb-tag">GitHub API</span></div>
-          <div class="proj-sb-desc">Coverage gap dashboard with AI-generated QA reports</div>
-        </div>
-        <div class="proj-sb">
-          <div class="proj-sb-name">Selenium Framework (Java)</div>
-          <div class="proj-sb-tags"><span class="proj-sb-tag">Java</span><span class="proj-sb-tag">TestNG</span><span class="proj-sb-tag">Allure</span></div>
-          <div class="proj-sb-desc">JSON-driven, 12 actions, Allure + RestAssured</div>
-        </div>
-        <div class="proj-sb">
-          <div class="proj-sb-name">Kunal WellnessApp</div>
-          <div class="proj-sb-tags"><span class="proj-sb-tag">HTML/JS</span><span class="proj-sb-tag">GitHub Pages</span></div>
-          <div class="proj-sb-desc">Pomodoro + water + eye breaks for developers</div>
-        </div>
-      </div>
-
-      <div class="sb-sec">
         <h2 class="sb-h">Domain</h2>
         <div class="sbi">Insurance · Nexsure Platform</div>
         <div class="sbi">SaaS · Enterprise Web Apps</div>
@@ -281,7 +272,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
       <div class="ms">
         <h2 class="ms-h">Professional Summary</h2>
-        <p class="summary"><strong>Senior QA Engineer</strong> with <strong>8 years</strong> delivering quality across enterprise insurance, cybersecurity, ITSM (ServiceNow), SaaS, eCommerce, web and mobile platforms. I currently work on QA for the <strong>Nexsure Insurance Platform</strong> at <strong>Dyad Tech</strong> — across the full software testing lifecycle, from requirements analysis and risk-based test planning through automation, defect triage, and release validation. <strong>ISTQB CTFL certified (Dec 2024).</strong> I pair deep manual and automation discipline (<strong>Selenium with Python and Java</strong>) with AI-augmented engineering: I built a set of <strong>AI-assisted QA tools</strong> as working prototypes — with Claude Code, GitHub Copilot, and Cursor — and demoed them to my team for bug reporting, coverage analysis, and test-case drafting. I mentor junior QA engineers to independent delivery and consistently turn ambiguous requirements into structured, traceable, automated coverage.</p>
+        <p class="summary"><strong>Senior QA Engineer</strong> with <strong>8 years</strong> of testing across insurance, cybersecurity, ITSM (ServiceNow), SaaS, eCommerce, web and mobile. I work on QA for the <strong>Nexsure Insurance Platform</strong> at <strong>Dyad Tech</strong>, from requirements analysis and risk-based test planning to automation, defect triage and release validation.</p>
+        <p class="summary">I test by hand first, automate with <strong>Selenium (Python and Java)</strong>, and build AI-assisted QA tools with Claude Code, GitHub Copilot and Cursor. I also mentor junior QA engineers.</p>
       </div>
 
       <div class="ms">
@@ -289,19 +281,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
         <div class="exp">
           <div class="exp-top"><div class="exp-co">Dyad Tech</div><div class="exp-per">Aug 2024 – Present · Ahmedabad</div></div>
-          <div class="exp-role">Senior QA Engineer — Nexsure Insurance Platform</div>
+          <div class="exp-role">Senior QA Engineer · Nexsure Insurance Platform</div>
           <ul class="exp-ul">
-            <li>Work across the full STLC for complex insurance workflows on the Nexsure platform — risk-based test planning, manual and automated execution, defect triage, and release validation</li>
-            <li>Built a suite of AI-augmented QA tools (Bug Reporter, Test Coverage Analyser, Test Case Generator, Selenium framework) using Claude, GitHub Copilot, and Cursor; working prototypes demoed to the team for bug reporting, coverage analysis, and test authoring</li>
-            <li>Replaced manual bug write-ups with AI-generated, consistently structured reports, sharply reducing documentation effort and raising report quality across the team</li>
-            <li>Drive Agile/Scrum delivery and maintain QA process documentation in Confluence; perform root-cause analysis and coordinate defect resolution with engineering</li>
-            <li>Mentor junior QA engineers toward independent delivery, raising the team's automation and reporting standards</li>
+            <li>Work across the full STLC for complex insurance workflows on the Nexsure platform: risk-based test planning, manual and automated execution, defect triage, and release validation</li>
+            <li>Built AI-assisted QA tools (Bug Reporter, Test Coverage Analyser, Test Case Generator, Selenium framework) using Claude, GitHub Copilot, and Cursor, and demoed them to the team as working prototypes</li>
+            <li>Maintain QA process documentation in Confluence, do root-cause analysis and follow defects to resolution with engineering in Agile sprints</li>
+            <li>Mentor junior QA engineers toward independent delivery</li>
           </ul>
         </div>
 
         <div class="exp">
           <div class="exp-top"><div class="exp-co">Crest Data Systems</div><div class="exp-per">Feb 2023 – Jul 2024 · Ahmedabad</div></div>
-          <div class="exp-role">Senior QA Engineer — ServiceNow &amp; Morphisec</div>
+          <div class="exp-role">Senior QA Engineer · ServiceNow &amp; Morphisec</div>
           <ul class="exp-ul">
             <li>Certified ServiceNow and Morphisec enterprise web applications through full QA process</li>
             <li>Built and maintained Selenium WebDriver + Python automation suite for regression coverage</li>
@@ -311,15 +302,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
         <div class="exp">
           <div class="exp-top"><div class="exp-co">Secomind.AI</div><div class="exp-per">Aug 2022 – Feb 2023 · Ahmedabad</div></div>
-          <div class="exp-role">Sr QA Engineer — 30mins.com (Web &amp; Mobile)</div>
+          <div class="exp-role">Sr QA Engineer · 30mins.com (Web &amp; Mobile)</div>
           <ul class="exp-ul">
-            <li>Spearheaded QA for 30mins.com web and mobile application through all phases of STLC</li>
+            <li>Handled QA for the 30mins.com web and mobile app through all phases of the STLC: requirements, test planning, functional, regression, device and release testing</li>
           </ul>
         </div>
 
         <div class="exp">
           <div class="exp-top"><div class="exp-co">Codal Inc.</div><div class="exp-per">Sep 2021 – Aug 2022 · Ahmedabad</div></div>
-          <div class="exp-role">QA Engineer — GOREWEAR eCommerce</div>
+          <div class="exp-role">QA Engineer · GOREWEAR eCommerce</div>
           <ul class="exp-ul">
             <li>Handled all testing for GOREWEAR eCommerce ecosystem; created test cases in TestRail</li>
             <li>Executed milestone-linked test runs; generated comprehensive sprint-wise test reports</li>
@@ -328,7 +319,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
         <div class="exp">
           <div class="exp-top"><div class="exp-co">KudosIntech Software Pvt. Ltd.</div><div class="exp-per">Nov 2018 – Sep 2021 · Ahmedabad</div></div>
-          <div class="exp-role">QA Engineer — Multiple Enterprise Projects</div>
+          <div class="exp-role">QA Engineer · Multiple Enterprise Projects</div>
           <ul class="exp-ul">
             <li>Project Honeywich: system, regression, functional, and E2E testing for enterprise platform</li>
             <li>Project Fastline: smoke, sanity, functional, regression, and non-functional testing</li>
@@ -337,38 +328,39 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         </div>
       </div>
 
-      <div class="ms">
-        <h2 class="ms-h">AI-Built QA Tools</h2>
+      <div class="ms-tools ms">
+        <h2 class="ms-h">AI QA Tools I Built</h2>
         <div class="vibe-grid">
 
-          <div class="vibe-card" style="grid-column:1/-1">
+          <div class="vibe-card vibe-feat">
             <div class="vibe-card-name">QA TestPro · my own product</div>
             <div class="vibe-tags"><span class="proj-sb-tag">Python</span><span class="proj-sb-tag">Claude API</span><span class="proj-sb-tag">MCP</span><span class="proj-sb-tag">Playwright</span><span class="proj-sb-tag">Jira</span></div>
-            <div class="vibe-desc">An end-to-end AI QA tool I designed and built independently. It learns a product from its code, API specs, docs and past defects, writes test cases that cite their sources, and keeps a human review step. It also manages test cycles, generates Playwright tests, runs API and load tests, and reports coverage and release readiness. <a href="https://kunalrichards.github.io/qa-testpro/" style="color:#1e4d8c;font-weight:700">See the product page</a></div>
+            <div class="vibe-desc">An AI QA tool I designed and built for the whole test cycle. It reads code, API specs, documents and past defects, and writes test cases that cite their source for a tester to review. It runs Playwright, API and load tests, and reports coverage and release readiness. <a href="https://kunalrichards.github.io/qa-testpro/" class="cv-link">See QA TestPro</a></div>
+            <a class="cv-shot no-print-img" href="https://kunalrichards.github.io/qa-testpro/"><img src="qa-testpro/dash-800.webp" width="800" height="516" loading="lazy" alt="QA TestPro dashboard on a sample project"></a>
           </div>
 
           <div class="vibe-card">
             <div class="vibe-card-name">AI Bug Reporter</div>
             <div class="vibe-tags"><span class="proj-sb-tag">Node.js</span><span class="proj-sb-tag">React</span><span class="proj-sb-tag">TypeScript</span><span class="proj-sb-tag">SQLite</span><span class="proj-sb-tag">Claude AI</span></div>
-            <div class="vibe-desc"><strong>Problem:</strong> manual bug write-ups were slow and inconsistent. <strong>Solution:</strong> turns a raw Jira ticket into a complete, structured report — steps, expected vs actual, severity, root-cause hypothesis, test scenarios — via Claude AI. <strong>Impact:</strong> eliminates hours of documentation and standardises report quality team-wide.</div>
+            <div class="vibe-desc">Turns a Jira ticket into a structured bug report with steps, expected and actual results, severity, a root-cause hypothesis and test scenarios. Working prototype.</div>
           </div>
 
           <div class="vibe-card">
             <div class="vibe-card-name">Test Coverage Analyser</div>
             <div class="vibe-tags"><span class="proj-sb-tag">React</span><span class="proj-sb-tag">TypeScript</span><span class="proj-sb-tag">Zephyr API</span><span class="proj-sb-tag">GitHub API</span><span class="proj-sb-tag">Claude AI</span></div>
-            <div class="vibe-desc"><strong>Problem:</strong> coverage gaps across Nexsure modules were hard to see. <strong>Solution:</strong> joins live Zephyr + GitHub data into a coverage matrix, gap analysis, code-change risk view, and AI-generated manager summaries. <strong>Impact:</strong> QA managers get an at-a-glance coverage picture without manual collation.</div>
+            <div class="vibe-desc">Joins Zephyr and GitHub data into a coverage matrix with gaps, code-change risk and summaries for QA managers. Working prototype.</div>
           </div>
 
           <div class="vibe-card">
             <div class="vibe-card-name">AI Test Case Generator</div>
             <div class="vibe-tags"><span class="proj-sb-tag">Python</span><span class="proj-sb-tag">Jira REST API</span><span class="proj-sb-tag">Claude AI</span><span class="proj-sb-tag">Excel Output</span><span class="proj-sb-tag">Zephyr Import</span></div>
-            <div class="vibe-desc"><strong>Problem:</strong> authoring test cases by hand was repetitive and slow. <strong>Solution:</strong> reads Jira user stories, drafts structured cases with AI, and exports to Excel — ready for one-click Zephyr Scale import. <strong>Impact:</strong> substantially cuts test-authoring effort while keeping cases traceable to requirements.</div>
+            <div class="vibe-desc">Reads Jira user stories, drafts structured test cases and exports them to Excel for import into Zephyr Scale. Cases stay traceable to requirements. Working prototype.</div>
           </div>
 
           <div class="vibe-card">
             <div class="vibe-card-name">Selenium Framework (Java)</div>
             <div class="vibe-tags"><span class="proj-sb-tag">Java 11</span><span class="proj-sb-tag">TestNG</span><span class="proj-sb-tag">Selenium 4</span><span class="proj-sb-tag">RestAssured</span><span class="proj-sb-tag">Allure</span></div>
-            <div class="vibe-desc"><strong>Problem:</strong> brittle, code-heavy automation slowed coverage. <strong>Solution:</strong> JSON-driven, data-separated Selenium 4 + TestNG framework with reusable custom actions, ThreadLocal context, Allure reporting, and RestAssured API smoke tests. <strong>Impact:</strong> no hard-coded selectors, so QAs extend coverage without deep Java.</div>
+            <div class="vibe-desc">JSON-driven Selenium 4 and TestNG framework with reusable actions, Allure reports and RestAssured API smoke tests. New tests are added in data files. Working prototype.</div>
           </div>
 
         </div>
@@ -377,7 +369,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       <div class="ms">
         <h2 class="ms-h">Education</h2>
         <div class="edu">
-          <div class="edu-deg">Bachelor of Computer Application (BCA) — Computer Software Engineering</div>
+          <div class="edu-deg">Bachelor of Computer Application (BCA), Computer Software Engineering</div>
           <div class="edu-sch">St. Xavier's College, Ahmedabad</div>
           <div class="edu-yr">2015 – 2017</div>
         </div>
